@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Asignación de Permisos{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-4">Asignación de Permisos por Perfil</h3>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label for="perfilSeleccionado" class="form-label">Selecciona un perfil</label>
+                <select id="perfilSeleccionado" class="form-select">
+                    <option value="">Seleccione un perfil...</option>
+                </select>
+            </div>
+            <div class="col-md-6 d-flex align-items-end gap-2">
+                <button class="btn btn-primary" id="btnCargarPermisos">Cargar permisos</button>
+                <button class="btn btn-success" id="btnGuardarPermisos">Guardar permisos</button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle" id="tablaAsignacionPermisos">
+                <thead class="table-light">
+                    <tr>
+                        <th>Módulo</th>
+                        <th>Consultar</th>
+                        <th>Detalle</th>
+                        <th>Agregar</th>
+                        <th>Editar</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody id="asignacionPermisosBody">
+                    <tr>
+                        <td colspan="6" class="text-center">Selecciona un perfil y presiona "Cargar permisos".</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ url_for('static', filename='js/permisos-perfil-asignacion.js') }}"></script>
+{% endblock %}

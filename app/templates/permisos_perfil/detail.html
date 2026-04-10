@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Permiso{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Detalle de permiso</h3>
+
+                <div id="permisoDetalle">
+                    <p>Cargando información...</p>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/permisos-perfil" class="btn btn-secondary">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="permisoDetalleData" data-permiso-id="{{ permiso_id }}"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/permisos-perfil-detail.js') }}"></script>
+{% endblock %}

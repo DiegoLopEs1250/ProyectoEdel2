@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Usuario{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Detalle de usuario</h3>
+
+                <div class="row mb-4">
+                    <div class="col-md-4 text-center">
+                        <img id="detalleImagenUsuario" src="/static/img/default-user.png" alt="Imagen usuario" class="img-thumbnail" style="max-width: 220px; max-height: 220px;">
+                    </div>
+                    <div class="col-md-8">
+                        <div id="usuarioDetalle">
+                            <p>Cargando información...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/usuarios" class="btn btn-secondary">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="usuarioDetalleData" data-usuario-id="{{ usuario_id }}"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/usuarios-detail.js') }}"></script>
+{% endblock %}

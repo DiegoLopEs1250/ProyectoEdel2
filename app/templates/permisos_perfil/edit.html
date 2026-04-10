@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Permiso{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Editar permiso por perfil</h3>
+
+                <form id="permisoEditForm" data-permiso-id="{{ permiso_id }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="idPerfilPermiso" class="form-label">Perfil</label>
+                            <select class="form-select" id="idPerfilPermiso" required>
+                                <option value="">Seleccione un perfil...</option>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="idModuloPermiso" class="form-label">Módulo</label>
+                            <select class="form-select" id="idModuloPermiso" required>
+                                <option value="">Seleccione un módulo...</option>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="bitAgregar">
+                                <label class="form-check-label" for="bitAgregar">Agregar</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="bitEditar">
+                                <label class="form-check-label" for="bitEditar">Editar</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="bitConsulta">
+                                <label class="form-check-label" for="bitConsulta">Consultar</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="bitEliminar">
+                                <label class="form-check-label" for="bitEliminar">Eliminar</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="bitDetalle">
+                                <label class="form-check-label" for="bitDetalle">Detalle</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Actualizar</button>
+                        <a href="/permisos-perfil" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ url_for('static', filename='js/validators.js') }}"></script>
+<script src="{{ url_for('static', filename='js/permisos-perfil-edit.js') }}"></script>
+{% endblock %}

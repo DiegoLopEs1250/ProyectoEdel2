@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Nuevo Usuario{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Nuevo usuario</h3>
+
+                <form id="usuarioCreateForm" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="strNombreUsuario" class="form-label">Nombre de usuario</label>
+                            <input type="text" class="form-control" id="strNombreUsuario" maxlength="20" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="idPerfil" class="form-label">Perfil</label>
+                                <select class="form-select" id="idPerfil" required>
+                                    <option value="">Seleccione un perfil...</option>
+                                 </select>
+                         <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="strPwd" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="strPwd" maxlength="100" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="idEstadoUsuario" class="form-label">Estado</label>
+                            <select class="form-select" id="idEstadoUsuario" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Activo</option>
+                                <option value="2">Inactivo</option>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="strCorreo" class="form-label">Correo</label>
+                            <input type="email" class="form-control" id="strCorreo" maxlength="150" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="strNumeroCelular" class="form-label">Número celular</label>
+                            <input type="text" class="form-control" id="strNumeroCelular" maxlength="10" inputmode="numeric" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="imagenUsuario" class="form-label">Imagen del usuario</label>
+                            <input type="file" class="form-control" id="imagenUsuario" accept=".png,.jpg,.jpeg,.webp">
+                            <div class="form-text">Formatos permitidos: PNG, JPG, JPEG, WEBP. Máximo 2 MB.</div>
+                        </div>
+
+                        <div class="col-md-6 text-center">
+                            <img id="previewImagenUsuario" src="/static/img/default-user.png" alt="Vista previa" class="img-thumbnail" style="max-width: 180px; max-height: 180px;">
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a href="/usuarios" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ url_for('static', filename='js/validators.js') }}"></script>
+<script src="{{ url_for('static', filename='js/usuarios-create.js') }}"></script>
+{% endblock %}

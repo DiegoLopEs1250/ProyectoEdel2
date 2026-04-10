@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Nuevo Perfil{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Nuevo perfil</h3>
+
+                <form id="perfilCreateForm">
+                    <div class="mb-3">
+                        <label for="strNombrePerfil" class="form-label">Nombre del perfil</label>
+                        <input type="text" class="form-control" id="strNombrePerfil" maxlength="20" required>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="bitAdministrador">
+                        <label class="form-check-label" for="bitAdministrador">
+                            Es administrador
+                        </label>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a href="/perfiles" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ url_for('static', filename='js/validators.js') }}"></script>
+<script src="{{ url_for('static', filename='js/perfiles-create.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Proyecto Flask{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% if mostrar_navbar is not defined or mostrar_navbar != False %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/dashboard">Proyecto de Diego ;)</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Seguridad
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li id="menu-usuarios">
+                            <a class="dropdown-item" href="{{ url_for('usuario_bp.usuarios') }}">Usuarios</a>
+                        </li>
+                        <li id="menu-perfiles">
+                            <a class="dropdown-item" href="{{ url_for('perfil_bp.perfiles') }}">Perfiles</a>
+                        </li>
+                        <li id="menu-modulos">
+                            <a class="dropdown-item" href="{{ url_for('modulo_bp.modulos') }}">Módulos</a>
+                        </li>
+                        <li id="menu-permisos">
+                            <a class="dropdown-item" href="{{ url_for('permisos_perfil_bp.permisos_perfil') }}">Permisos-Perfil</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown" id="grupo-principal1">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Principal 1
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li id="menu-principal11">
+                            <a class="dropdown-item" href="{{ url_for('principales_bp.principal1_1') }}">Principal 1.1</a>
+                        </li>
+                        <li id="menu-principal12">
+                            <a class="dropdown-item" href="{{ url_for('principales_bp.principal1_2') }}">Principal 1.2</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown" id="grupo-principal2">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Principal 2
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li id="menu-principal21">
+                            <a class="dropdown-item" href="{{ url_for('principales_bp.principal2_1') }}">Principal 2.1</a>
+                        </li>
+                        <li id="menu-principal22">
+                            <a class="dropdown-item" href="{{ url_for('principales_bp.principal2_2') }}">Principal 2.2</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <button type="button" class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0" onclick="cerrarSesion()">
+                        Cerrar sesión
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endif %}
+
+<div class="container mt-4">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+{% if mostrar_navbar is not defined or mostrar_navbar != False %}
+<script src="{{ url_for('static', filename='js/permissions.js') }}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        await inicializarPermisosYMenu();
+    } catch (error) {
+        console.error(error);
+    }
+});
+</script>
+{% endif %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

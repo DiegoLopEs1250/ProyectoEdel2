@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Principal 2.1{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Principal 2.1</h2>
+    <button id="btnNuevo" class="btn btn-primary">Nuevo</button>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p>Esta es una pantalla estática del módulo Principal 2.1.</p>
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+            <button class="btn btn-info" data-accion="detalle">Detalle</button>
+            <button class="btn btn-warning" data-accion="editar">Editar</button>
+            <button class="btn btn-danger" data-accion="eliminar">Eliminar</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    aplicarPermisosCRUD(MODULOS_IDS.principal21);
+});
+</script>
+{% endblock %}

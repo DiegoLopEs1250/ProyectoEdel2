@@ -1,0 +1,50 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+#alert-container {
+    min-height: 60px;
+}
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+#alert-container {
+    min-height: 60px;
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.pagination .page-link {
+    cursor: pointer;
+}

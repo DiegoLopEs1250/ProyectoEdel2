@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Perfil{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Detalle de perfil</h3>
+
+                <div id="perfilDetalle">
+                    <p>Cargando información...</p>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/perfiles" class="btn btn-secondary">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="perfilDetalleData" data-perfil-id="{{ perfil_id }}"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/perfiles-detail.js') }}"></script>
+{% endblock %}

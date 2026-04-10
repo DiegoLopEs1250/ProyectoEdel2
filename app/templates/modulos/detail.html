@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle Módulo{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-4">Detalle de módulo</h3>
+
+                <div id="moduloDetalle">
+                    <p>Cargando información...</p>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/modulos" class="btn btn-secondary">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="moduloDetalleData" data-modulo-id="{{ modulo_id }}"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/modulos-detail.js') }}"></script>
+{% endblock %}

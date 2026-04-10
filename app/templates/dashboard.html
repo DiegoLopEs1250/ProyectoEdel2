@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+{% include 'partials/breadcrumbs.html' %}
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+        <h2 class="mb-2">Bienvenido al sistema</h2>
+        <p class="text-muted mb-0">
+            Hola, <strong id="dashboardNombreUsuario">usuario</strong>. Selecciona un módulo del menú o usa los accesos rápidos de abajo.
+        </p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-3" id="card-usuarios">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Usuarios</h5>
+                <p class="card-text text-muted">Administración de usuarios del sistema.</p>
+                <a href="{{ url_for('usuario_bp.usuarios') }}" class="btn btn-primary">Ir a Usuarios</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3" id="card-perfiles">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Perfiles</h5>
+                <p class="card-text text-muted">Gestión de perfiles y roles.</p>
+                <a href="{{ url_for('perfil_bp.perfiles') }}" class="btn btn-primary">Ir a Perfiles</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3" id="card-modulos">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Módulos</h5>
+                <p class="card-text text-muted">Administración de módulos del sistema.</p>
+                <a href="{{ url_for('modulo_bp.modulos') }}" class="btn btn-primary">Ir a Módulos</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3" id="card-permisos">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Permisos-Perfil</h5>
+                <p class="card-text text-muted">Asignación de permisos por perfil.</p>
+                <a href="{{ url_for('permisos_perfil_bp.permisos_perfil') }}" class="btn btn-primary">Ir a Permisos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-6" id="card-principal11">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Principal 1.1</h5>
+                <p class="card-text text-muted">Pantalla estática del menú Principal 1.</p>
+                <a href="{{ url_for('principales_bp.principal1_1') }}" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6" id="card-principal12">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Principal 1.2</h5>
+                <p class="card-text text-muted">Pantalla estática del menú Principal 1.</p>
+                <a href="{{ url_for('principales_bp.principal1_2') }}" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6" id="card-principal21">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Principal 2.1</h5>
+                <p class="card-text text-muted">Pantalla estática del menú Principal 2.</p>
+                <a href="{{ url_for('principales_bp.principal2_1') }}" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6" id="card-principal22">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Principal 2.2</h5>
+                <p class="card-text text-muted">Pantalla estática del menú Principal 2.</p>
+                <a href="{{ url_for('principales_bp.principal2_2') }}" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
